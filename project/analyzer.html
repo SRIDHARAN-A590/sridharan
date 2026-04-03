@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analyze My Performance — AntiGravity AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="subpage">
+
+  <!-- ═══════════════ HEADER ═══════════════ -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo" style="text-decoration:none">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#g1)" stroke-width="2"/>
+            <path d="M8 18L14 8L20 18" stroke="url(#g2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 15H18" stroke="url(#g2)" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="8" y1="8" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">AntiGravity <span class="logo-ai">AI</span></span>
+      </a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="features.html" class="nav-link">Features</a>
+        <a href="analyzer.html" class="nav-link active">Analyzer</a>
+        <a href="how-it-works.html" class="nav-link">How it Works</a>
+      </nav>
+      <a href="analyzer.html" class="btn-primary header-cta">Start Analysis</a>
+    </div>
+  </header>
+
+  <!-- Animated Background -->
+  <div class="hero-bg" style="position:fixed">
+    <div class="hero-orb orb-1"></div>
+    <div class="hero-orb orb-2"></div>
+    <div class="hero-grid"></div>
+  </div>
+
+  <main class="page-content">
+
+    <!-- ── Banner ── -->
+    <section class="subpage-hero-banner">
+      <div class="banner-img-wrap">
+        <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1400&h=340&fit=crop&q=85" alt="AI data visualization" loading="lazy" />
+        <div class="banner-overlay">
+          <div class="section-badge" style="margin-bottom:1rem">Start Here</div>
+          <h1 style="font-family:var(--font2);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;color:#fff;letter-spacing:-0.03em;margin-bottom:0.5rem;">Performance Analyzer</h1>
+          <p style="color:rgba(255,255,255,0.7);max-width:520px;margin:0 auto;">The core engine for your academic success. Enter your data and unlock your personalized report.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="analyzer-section" id="analyzer" style="padding-top:3rem">
+      <div class="section-header">
+        <div class="section-badge">Start Here</div>
+        <h2>Performance Analyzer</h2>
+        <p>The core engine for your academic success. Enter your data below.</p>
+      </div>
+      <div class="analyzer-container">
+        <form class="analyzer-form" id="analyzerForm">
+  
+          <!-- Input Mode Tabs -->
+          <div class="analyzer-tabs">
+            <button type="button" class="tab-btn active" id="tabManual" onclick="switchTab('manual')">Manual Entry</button>
+            <button type="button" class="tab-btn" id="tabUpload" onclick="switchTab('upload')">Upload Document</button>
+          </div>
+
+          <!-- MANUAL ENTRY SECTION -->
+          <div id="manualInputSection">
+
+          <!-- Student Info -->
+          <div class="form-group-title">
+            <div class="fgt-icon">👤</div>
+            <span>Student Information</span>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="studentName">Student Name</label>
+              <input type="text" id="studentName" placeholder="e.g. Ananya Sharma" />
+            </div>
+            <div class="form-group">
+              <label for="examName">Exam / Test Name</label>
+              <input type="text" id="examName" placeholder="e.g. NEET Mock Test 3, Math Unit Test" />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="grade">Grade / Class</label>
+              <input type="text" id="grade" placeholder="e.g. Class 11, Grade 10" />
+            </div>
+            <div class="form-group">
+              <label for="examDate">Exam Date</label>
+              <input type="date" id="examDate" />
+            </div>
+          </div>
+  
+          <!-- Subject Scores -->
+          <div class="form-group-title">
+            <div class="fgt-icon">📊</div>
+            <span>Subject-wise Scores</span>
+          </div>
+          <div id="subjectRows" class="subject-rows">
+            <div class="subject-row" data-index="0">
+              <div class="form-group">
+                <label>Subject</label>
+                <input type="text" class="subj-name" placeholder="e.g. Physics" />
+              </div>
+              <div class="form-group">
+                <label>Marks Obtained</label>
+                <input type="number" class="subj-obtained" placeholder="e.g. 62" min="0" />
+              </div>
+              <div class="form-group">
+                <label>Total Marks</label>
+                <input type="number" class="subj-total" placeholder="e.g. 100" min="1" />
+              </div>
+              <div class="form-group">
+                <label>Topics Attempted</label>
+                <input type="number" class="subj-topics" placeholder="e.g. 5" min="0" />
+              </div>
+              <button type="button" class="remove-row-btn" title="Remove">✕</button>
+            </div>
+          </div>
+          <div class="form-actions-inline">
+            <button type="button" class="btn-add-row" id="addSubjectBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Add Another Subject
+            </button>
+            <button type="button" class="btn-demo" id="demoBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-11.7 8.5 8.5 0 0 1 1.6.2"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              Try Quick Demo
+            </button>
+          </div>
+  
+          <!-- Specific Weak Concepts -->
+          <div class="form-group-title">
+            <div class="fgt-icon">🔍</div>
+            <span>Specific Weak Areas (Optional but Recommended)</span>
+          </div>
+          <div class="form-group">
+            <label for="weakTopics">Topics / Concepts You Struggled With</label>
+            <textarea id="weakTopics" rows="3" placeholder="e.g. Thermodynamics (couldn't apply laws), Organic Chemistry (reaction mechanisms confused), Integration by parts..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="wrongAnswers">Wrong or Skipped Questions (Brief Description)</label>
+            <textarea id="wrongAnswers" rows="3" placeholder="e.g. Q5 - Electric potential formula applied incorrectly, Q12 - Skipped due to time, Q18 - Confused between momentum and impulse..."></textarea>
+          </div>
+  
+          <!-- Previous Performance -->
+          <div class="form-group-title">
+            <div class="fgt-icon">📈</div>
+            <span>Previous Exam Data (for Progress Analysis)</span>
+          </div>
+          <div class="form-group">
+            <label for="prevData">Previous Test Scores / Performance Notes</label>
+            <textarea id="prevData" rows="3" placeholder="e.g. Mock Test 2: Physics 50/100, Chemistry 70/100, Math 80/100 — struggled with optics and s-block elements last time"></textarea>
+          </div>
+  
+          <!-- Study Goals -->
+          <div class="form-group-title">
+            <div class="fgt-icon">🎯</div>
+            <span>Goals & Context</span>
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="targetExam">Target Exam / Goal</label>
+              <input type="text" id="targetExam" placeholder="e.g. JEE Advanced, NEET, Board Exams" />
+            </div>
+            <div class="form-group">
+              <label for="daysLeft">Days Left for Exam</label>
+              <input type="number" id="daysLeft" placeholder="e.g. 45" min="1" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="studyHours">Available Study Hours per Day</label>
+            <input type="number" id="studyHours" placeholder="e.g. 6" min="1" max="24" />
+          </div>
+          <div class="form-group">
+            <label for="additionalNotes">Additional Notes</label>
+            <textarea id="additionalNotes" rows="2" placeholder="Any other context — learning style, specific concerns, upcoming tests, etc."></textarea>
+          </div>
+  
+          </div>
+
+          <!-- ═══ FILE UPLOAD SECTION ═══ -->
+          <div id="uploadInputSection" style="display:none;">
+            <div class="form-group-title">
+            <div class="fgt-icon">📎</div>
+            <span>Upload Answer Sheet / Score Report <span style="color:var(--text3);font-weight:400;font-size:0.8rem;">(Optional)</span></span>
+          </div>
+
+          <div class="upload-section">
+            <!-- Format type toggles -->
+            <div class="upload-types">
+              <label class="upload-type-btn active" for="uploadCSV" id="typeCSV" onclick="selectUploadType('csv')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <span>CSV / Excel</span>
+                <span class="type-badge">Spreadsheet</span>
+              </label>
+              <label class="upload-type-btn" for="uploadImg" id="typeImg" onclick="selectUploadType('image')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                <span>Image / Photo</span>
+                <span class="type-badge">JPG / PNG</span>
+              </label>
+              <label class="upload-type-btn" for="uploadPDF" id="typePDF" onclick="selectUploadType('pdf')">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><path d="M11 13c0 1.1-.9 2-2 2s-2-.9-2-2 .9-2 2-2 2 .9 2 2z"/><path d="M14 17h4"/><path d="M14 13h1"/></svg>
+                <span>PDF Report</span>
+                <span class="type-badge">Document</span>
+              </label>
+            </div>
+
+            <!-- Drop zone -->
+            <div class="drop-zone" id="dropZone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+              <input type="file" id="uploadCSV"  accept=".csv,text/csv,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" class="file-input" onchange="handleFileSelect(event)" data-type="csv" />
+              <input type="file" id="uploadImg"  accept="image/*" class="file-input" onchange="handleFileSelect(event)" data-type="image" style="display:none"/>
+              <input type="file" id="uploadPDF"  accept=".pdf" class="file-input" onchange="handleFileSelect(event)" data-type="pdf" style="display:none"/>
+
+              <div class="drop-icon" id="dropIcon">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="17 8 12 3 7 8"/>
+                  <line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+              </div>
+              <p class="drop-title" id="dropTitle">Drag & drop your file here</p>
+              <p class="drop-sub" id="dropSub">or click to browse — <span id="dropAccept">CSV, Excel</span> supported</p>
+              <button type="button" class="btn-browse" id="browseBtn" onclick="triggerBrowse()">Browse File</button>
+            </div>
+
+            <!-- Uploaded file chips -->
+            <div class="uploaded-files" id="uploadedFiles"></div>
+          </div>
+
+          </div>
+
+          <button type="submit" class="btn-analyze" id="analyzeBtn">
+            <span class="btn-label">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              Generate My Analysis
+            </span>
+            <span class="btn-loading" style="display:none;">
+              <span class="spinner"></span> Analyzing...
+            </span>
+          </button>
+        </form>
+      </div>
+    </section>
+  
+    <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+    <section class="how-it-works-mini" id="howItWorksMiniSection">
+      <div class="section-header">
+        <div class="section-badge">The Methodology</div>
+        <h2>How We Analyze</h2>
+        <p>Our AI-driven process turns raw exam data into actionable intelligence in three steps.</p>
+      </div>
+      <div class="mini-steps">
+        <div class="mini-step">
+          <div class="ms-icon">📁</div>
+          <div class="ms-content">
+            <h4>Data Intake</h4>
+            <p>We parse your scores and optional documents to find patterns.</p>
+          </div>
+        </div>
+        <div class="ms-arrow">→</div>
+        <div class="mini-step">
+          <div class="ms-icon">🧠</div>
+          <div class="ms-content">
+            <h4>AI Mapping</h4>
+            <p>Mistakes are mapped to specific concepts in our intelligence database.</p>
+          </div>
+        </div>
+        <div class="ms-arrow">→</div>
+        <div class="mini-step">
+          <div class="ms-icon">🚀</div>
+          <div class="ms-content">
+            <h4>Report Generation</h4>
+            <p>You get a personalized roadmap and progress visualization.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ PROGRESS ANALYSIS (GRAPH) ═══════════════ -->
+    <section class="progress-graph-section" id="progressSection" style="display:none;">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <div class="section-badge">Improvement Track</div>
+        <h2>Performance Progress</h2>
+        <p>A visual representation of your growth across subjects compared to previous exams.</p>
+      </div>
+      <div class="graph-container" id="progressGraphContainer">
+        <!-- Graph populated by app.js -->
+      </div>
+      <div class="prog-summary-box" id="progressSummaryBox"></div>
+    </section>
+
+    <!-- ═══════════════ RESULTS ═══════════════ -->
+    <section class="results-section" id="resultsSection" style="display:none;">
+      <div class="results-header">
+        <div class="section-badge">Analysis Complete</div>
+        <h2 id="resultsTitle">Performance Analysis Report</h2>
+        <p id="resultsSubtitle"></p>
+        <button class="btn-export" id="exportBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export Report
+        </button>
+      </div>
+  
+      <!-- Score Overview -->
+      <div class="score-overview" id="scoreOverview"></div>
+  
+      <!-- Report Grid -->
+      <div class="report-grid" id="reportGrid"></div>
+  
+      <!-- Separate Progress Section -->
+      <div id="progressSectionPlaceholder"></div>
+  
+      <!-- Study Plan -->
+      <div class="study-plan-container" id="studyPlanContainer"></div>
+  
+      <!-- Reset Button -->
+      <div class="reset-area">
+        <button class="btn-reset" id="resetBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+          Analyze Another Exam
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="logo">
+        <span class="logo-text">AntiGravity <span class="logo-ai">AI</span></span>
+      </div>
+      <p class="footer-copy">© 2026 AntiGravity AI. Real-time Analysis Platform.</p>
+    </div>
+  </footer>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — AntiGravity AI</title>
+  <meta name="description" content="Sign in to AntiGravity AI to access your personalized exam performance analyzer and study plans." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-orb orb-c"></div>
+    <canvas id="particles" class="particles-canvas"></canvas>
+    <div class="bg-grid"></div>
+  </div>
+
+  <!-- Split Layout -->
+  <div class="auth-layout">
+
+    <!-- ── LEFT PANEL ── -->
+    <div class="auth-left">
+      <a href="index.html" class="auth-logo">
+        <div class="logo-icon">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <circle cx="14" cy="14" r="13" stroke="url(#gl1)" stroke-width="2"/>
+            <path d="M8 18L14 8L20 18" stroke="url(#gl2)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M10 15H18" stroke="url(#gl2)" stroke-width="2" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="gl1" x1="0" y1="0" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7c3aed"/><stop offset="1" stop-color="#06b6d4"/>
+              </linearGradient>
+              <linearGradient id="gl2" x1="8" y1="8" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo-text">AntiGravity <span class="logo-ai">AI</span></span>
+      </a>
+
+      <div class="left-content">
+        <div class="left-badge">
+          <span class="badge-pulse"></span>
+          AI-Powered Learning Intelligence
+        </div>
+        <h1 class="left-title">
+          Unlock Your<br/>
+          <span class="grad-text">Full Potential</span>
+        </h1>
+        <p class="left-desc">
+          Join thousands of students who use AntiGravity AI to turn exam mistakes into mastery. Get concept-level analysis, personalized study plans, and real progress tracking.
+        </p>
+
+        <!-- Feature pills -->
+        <div class="left-features">
+          <div class="lf-item">
+            <span class="lf-icon">🔬</span>
+            <span>Concept-Level Diagnosis</span>
+          </div>
+          <div class="lf-item">
+            <span class="lf-icon">📅</span>
+            <span>Day-wise Study Plans</span>
+          </div>
+          <div class="lf-item">
+            <span class="lf-icon">📈</span>
+            <span>Progress Tracking</span>
+          </div>
+          <div class="lf-item">
+            <span class="lf-icon">⚡</span>
+            <span>Instant AI Analysis</span>
+          </div>
+        </div>
+
+        <!-- Contextual image -->
+        <div class="left-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=700&q=80"
+            alt="Student studying with books and notes"
+            class="left-hero-img"
+            loading="lazy"
+          />
+          <div class="left-img-overlay">
+            <div class="img-badge-float">
+              <span>🧠</span>
+              <span>AI-Powered Analysis</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimonial -->
+        <div class="testimonial">
+          <div class="testimonial-avatar">
+            <img
+              src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=80&h=80&fit=crop&crop=face&q=80"
+              alt="Ananya Sharma"
+              style="width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--purple-light);"
+            />
+          </div>
+          <div class="testimonial-body">
+            <p class="testimonial-text">"AntiGravity AI helped me identify my weak spots in Thermodynamics in minutes. My NEET score jumped 40 marks in the next mock!"</p>
+            <p class="testimonial-author">Ananya Sharma <span>— NEET Aspirant</span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats bar -->
+      <div class="left-stats">
+        <div class="ls-item">
+          <span class="ls-num">50K+</span>
+          <span class="ls-label">Students</span>
+        </div>
+        <div class="ls-divider"></div>
+        <div class="ls-item">
+          <span class="ls-num">4.9★</span>
+          <span class="ls-label">Rating</span>
+        </div>
+        <div class="ls-divider"></div>
+        <div class="ls-item">
+          <span class="ls-num">98%</span>
+          <span class="ls-label">Improvement</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── RIGHT PANEL (Auth Card) ── -->
+    <div class="auth-right">
+      <div class="auth-card" id="authCard">
+
+        <!-- Tab Toggles -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="signinTab" onclick="switchTab('signin')">Sign In</button>
+          <button class="auth-tab" id="signupTab" onclick="switchTab('signup')">Create Account</button>
+          <div class="tab-indicator" id="tabIndicator"></div>
+        </div>
+
+        <!-- ── SIGN IN FORM ── -->
+        <div class="auth-form-wrap" id="signinForm">
+          <div class="form-header">
+            <h2 class="form-title">Welcome back</h2>
+            <p class="form-sub">Enter your credentials to continue your learning journey</p>
+          </div>
+
+          <!-- Social Logins -->
+          <div class="social-group">
+            <button class="social-btn" id="googleBtn" onclick="socialLogin('google')">
+              <svg width="18" height="18" viewBox="0 0 48 48">
+                <path fill="#4285F4" d="M43.6 20H24v8h11.3C33.8 33 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9L37 10.6C33.6 7.5 29 5.5 24 5.5 12.7 5.5 3.5 14.7 3.5 26S12.7 46.5 24 46.5C35.2 46.5 44.5 37.7 44.5 26c0-2-.3-3.9-.9-6z"/>
+                <path fill="#34A853" d="M6.3 16.7l7 5.1C15.1 17.4 19.2 14 24 14c3 0 5.7 1.1 7.8 2.9L37 10.6C33.6 7.5 29 5.5 24 5.5c-7.4 0-13.8 4.2-17.7 11.2z"/>
+                <path fill="#FBBC05" d="M24 46.5c5 0 9.6-1.8 13.1-4.9l-6.5-5.3C28.7 37.8 26.5 38.5 24 38.5c-5.4 0-9.8-3-11.3-7.9l-7 5.3C9.3 42.5 16.1 46.5 24 46.5z"/>
+                <path fill="#EA4335" d="M43.6 20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.8l6.5 5.3c4.1-3.7 6.5-9.3 6.5-15.1 0-2-.3-3.9-.9-6z"/>
+              </svg>
+              Continue with Google
+            </button>
+            <button class="social-btn" id="githubBtn" onclick="socialLogin('github')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              Continue with GitHub
+            </button>
+          </div>
+
+          <div class="divider"><span>or sign in with</span></div>
+
+          <!-- Login Methods Toggle -->
+          <div class="login-methods">
+            <button class="method-btn active" id="emailMethodBtn" onclick="toggleLoginMethod('email')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              Email
+            </button>
+            <button class="method-btn" id="phoneMethodBtn" onclick="toggleLoginMethod('phone')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l2.27-2.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              Mobile
+            </button>
+          </div>
+
+          <!-- EMAIL FORM -->
+          <form class="auth-form" id="loginForm" onsubmit="handleLogin(event)">
+            <div id="emailFields">
+              <div class="field-group">
+                <label for="loginEmail">Email Address</label>
+                <div class="field-wrap">
+                  <span class="field-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                  </span>
+                  <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="loginPassword">
+                  Password
+                  <a href="#" class="forgot-link" onclick="showForgotModal(event)">Forgot password?</a>
+                </label>
+                <div class="field-wrap">
+                  <span class="field-icon">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  </span>
+                  <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" />
+                  <button type="button" class="show-pw-btn" onclick="togglePw('loginPassword', this)" title="Show/Hide">
+                    <svg class="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- PHONE FIELDS (Hidden by default) -->
+            <div id="phoneFields" class="hidden">
+              <div class="field-group">
+                <label for="loginPhone">Mobile Number</label>
+                <div class="field-wrap">
+                  <span class="field-icon">🇮🇳</span>
+                  <input type="tel" id="loginPhone" placeholder="98765 43210" maxlength="10" />
+                  <button type="button" class="inline-action-btn" id="sendOtpBtn" onclick="sendOTP()">Send OTP</button>
+                </div>
+              </div>
+              <div class="field-group hidden" id="otpGroup">
+                <label for="loginOTP">Verification Code (OTP)</label>
+                <div class="field-wrap">
+                  <span class="field-icon">🔑</span>
+                  <input type="text" id="loginOTP" placeholder="Enter 6-digit OTP" maxlength="6" />
+                  <span class="resend-timer" id="resendTimer"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="remember-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="rememberMe" />
+                <span class="checkmark"></span>
+                Remember me for 30 days
+              </label>
+            </div>
+            
+            <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
+              <span class="btn-content">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                <span id="submitBtnText">Sign In to AntiGravity AI</span>
+              </span>
+              <span class="btn-spinner" style="display:none;"><div class="spin"></div></span>
+            </button>
+          </form>
+
+          <p class="switch-text">
+            Don't have an account? <button class="switch-btn" onclick="switchTab('signup')">Create one free</button>
+          </p>
+        </div>
+
+        <!-- ── SIGN UP FORM ── -->
+        <div class="auth-form-wrap hidden" id="signupForm">
+          <div class="form-header">
+            <h2 class="form-title">Create your account</h2>
+            <p class="form-sub">Start accelerating your exam performance today — it's free</p>
+          </div>
+
+          <!-- Social Logins -->
+          <div class="social-group">
+            <button class="social-btn" onclick="socialLogin('google')">
+              <svg width="18" height="18" viewBox="0 0 48 48">
+                <path fill="#4285F4" d="M43.6 20H24v8h11.3C33.8 33 29.4 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.7 1.1 7.8 2.9L37 10.6C33.6 7.5 29 5.5 24 5.5 12.7 5.5 3.5 14.7 3.5 26S12.7 46.5 24 46.5C35.2 46.5 44.5 37.7 44.5 26c0-2-.3-3.9-.9-6z"/>
+                <path fill="#34A853" d="M6.3 16.7l7 5.1C15.1 17.4 19.2 14 24 14c3 0 5.7 1.1 7.8 2.9L37 10.6C33.6 7.5 29 5.5 24 5.5c-7.4 0-13.8 4.2-17.7 11.2z"/>
+                <path fill="#FBBC05" d="M24 46.5c5 0 9.6-1.8 13.1-4.9l-6.5-5.3C28.7 37.8 26.5 38.5 24 38.5c-5.4 0-9.8-3-11.3-7.9l-7 5.3C9.3 42.5 16.1 46.5 24 46.5z"/>
+                <path fill="#EA4335" d="M43.6 20H24v8h11.3c-.8 2.3-2.3 4.3-4.3 5.8l6.5 5.3c4.1-3.7 6.5-9.3 6.5-15.1 0-2-.3-3.9-.9-6z"/>
+              </svg>
+              Sign up with Google
+            </button>
+            <button class="social-btn" onclick="socialLogin('github')">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              Sign up with GitHub
+            </button>
+          </div>
+
+          <div class="divider"><span>or create with email</span></div>
+
+          <form class="auth-form" id="registerForm" onsubmit="handleRegister(event)">
+            <div class="form-row-2">
+              <div class="field-group">
+                <label for="regFirstName">First Name</label>
+                <div class="field-wrap">
+                  <span class="field-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <input type="text" id="regFirstName" placeholder="Ananya" required />
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="regLastName">Last Name</label>
+                <div class="field-wrap">
+                  <span class="field-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                  </span>
+                  <input type="text" id="regLastName" placeholder="Sharma" required />
+                </div>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="regEmail">Email Address</label>
+              <div class="field-wrap">
+                <span class="field-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                </span>
+                <input type="email" id="regEmail" placeholder="you@example.com" required />
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="regTarget">Target Exam</label>
+              <div class="field-wrap">
+                <span class="field-icon">🎯</span>
+                <select id="regTarget">
+                  <option value="" disabled selected>Select your target exam</option>
+                  <option>JEE Main</option>
+                  <option>JEE Advanced</option>
+                  <option>NEET</option>
+                  <option>UPSC</option>
+                  <option>CAT</option>
+                  <option>Board Exams (Class 10)</option>
+                  <option>Board Exams (Class 12)</option>
+                  <option>SAT / ACT</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="regPassword">Password</label>
+              <div class="field-wrap">
+                <span class="field-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                <input type="password" id="regPassword" placeholder="Min. 8 characters" required oninput="checkPasswordStrength(this.value)" />
+                <button type="button" class="show-pw-btn" onclick="togglePw('regPassword', this)" title="Show/Hide">
+                  <svg class="eye-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="pw-strength" id="pwStrength">
+                <div class="pw-bars">
+                  <div class="pw-bar" id="pwBar1"></div>
+                  <div class="pw-bar" id="pwBar2"></div>
+                  <div class="pw-bar" id="pwBar3"></div>
+                  <div class="pw-bar" id="pwBar4"></div>
+                </div>
+                <span class="pw-label" id="pwLabel">Password strength</span>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="regConfirm">Confirm Password</label>
+              <div class="field-wrap">
+                <span class="field-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <input type="password" id="regConfirm" placeholder="Repeat your password" required />
+              </div>
+            </div>
+            <div class="terms-row">
+              <label class="checkbox-label">
+                <input type="checkbox" id="agreeTerms" required />
+                <span class="checkmark"></span>
+                I agree to the <a href="#" class="terms-link">Terms of Service</a> and <a href="#" class="terms-link">Privacy Policy</a>
+              </label>
+            </div>
+            <button type="submit" class="auth-submit-btn" id="registerSubmitBtn">
+              <span class="btn-content">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                Create My Free Account
+              </span>
+              <span class="btn-spinner" style="display:none;"><div class="spin"></div></span>
+            </button>
+          </form>
+
+          <p class="switch-text">
+            Already have an account? <button class="switch-btn" onclick="switchTab('signin')">Sign in here</button>
+          </p>
+        </div>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="trust-badges">
+        <span class="trust-item">🔒 SSL Secured</span>
+        <span class="trust-item">🛡️ GDPR Compliant</span>
+        <span class="trust-item">🆓 Free Forever Plan</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TOAST NOTIFICATION ── -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <!-- ── FORGOT PASSWORD MODAL ── -->
+  <div class="modal-overlay" id="forgotOverlay" onclick="closeForgotModal(event)">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeForgotModal()">&times;</button>
+      <div class="modal-icon">🔑</div>
+      <h3 class="modal-title">Reset Password</h3>
+      <p class="modal-desc">Enter your email and we'll send you a secure reset link.</p>
+      <form onsubmit="handleForgot(event)">
+        <div class="field-group" style="margin-bottom:1rem;">
+          <div class="field-wrap">
+            <span class="field-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </span>
+            <input type="email" id="forgotEmail" placeholder="your@email.com" required />
+          </div>
+        </div>
+        <button type="submit" class="auth-submit-btn" style="margin-top:0;">
+          <span class="btn-content">Send Reset Link</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  
+  <script src="login.js"></script>
+</body>
+</html>
